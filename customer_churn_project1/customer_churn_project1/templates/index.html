@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Churn Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Customer Churn Prediction</h1>
+
+        <p class="subtitle">
+            AI Powered Telecom Customer Retention System
+        </p>
+
+        <form action="/predict" method="post">
+
+            <div class="grid">
+
+                <!-- Tenure -->
+                <div class="input-group">
+
+                    <label>Customer Tenure</label>
+
+                    <input
+                        type="number"
+                        name="tenure"
+                        placeholder="Enter tenure"
+                        min="0"
+                        required>
+
+                </div>
+
+                <!-- Monthly Charges -->
+                <div class="input-group">
+
+                    <label>Monthly Charges</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="monthly"
+                        placeholder="Enter monthly charges"
+                        min="0"
+                        required>
+
+                </div>
+
+                <!-- Total Charges -->
+                <div class="input-group">
+
+                    <label>Total Charges</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="total"
+                        placeholder="Enter total charges"
+                        min="0"
+                        required>
+
+                </div>
+
+                <!-- Contract -->
+                <div class="input-group">
+
+                    <label>Contract Type</label>
+
+                    <select name="contract" required>
+
+                        <option value="Month-to-month">
+                            Month-to-Month
+                        </option>
+
+                        <option value="One year">
+                            One Year
+                        </option>
+
+                        <option value="Two year">
+                            Two Year
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Internet Service -->
+                <div class="input-group">
+
+                    <label>Internet Service</label>
+
+                    <select name="internet" required>
+
+                        <option value="DSL">
+                            DSL
+                        </option>
+
+                        <option value="Fiber optic">
+                            Fiber Optic
+                        </option>
+
+                        <option value="No">
+                            No Internet
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Tech Support -->
+                <div class="input-group">
+
+                    <label>Tech Support</label>
+
+                    <select name="tech" required>
+
+                        <option value="No">
+                            No
+                        </option>
+
+                        <option value="Yes">
+                            Yes
+                        </option>
+
+                        <option value="No internet service">
+                            No Internet Service
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Online Security -->
+                <div class="input-group">
+
+                    <label>Online Security</label>
+
+                    <select name="security" required>
+
+                        <option value="No">
+                            No
+                        </option>
+
+                        <option value="Yes">
+                            Yes
+                        </option>
+
+                        <option value="No internet service">
+                            No Internet Service
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Payment Method -->
+                <div class="input-group">
+
+                    <label>Payment Method</label>
+
+                    <select name="payment" required>
+
+                        <option value="Bank transfer (automatic)">
+                            Bank Transfer
+                        </option>
+
+                        <option value="Credit card (automatic)">
+                            Credit Card
+                        </option>
+
+                        <option value="Electronic check">
+                            Electronic Check
+                        </option>
+
+                        <option value="Mailed check">
+                            Mailed Check
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Paperless Billing -->
+                <div class="input-group">
+
+                    <label>Paperless Billing</label>
+
+                    <select name="paperless" required>
+
+                        <option value="No">
+                            No
+                        </option>
+
+                        <option value="Yes">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Senior Citizen -->
+                <div class="input-group">
+
+                    <label>Senior Citizen</label>
+
+                    <select name="senior" required>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button type="submit">
+
+                Predict Churn
+
+            </button>
+
+        </form>
+
+        {% if prediction_text %}
+
+        <div class="result">
+
+            {{ prediction_text }}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
